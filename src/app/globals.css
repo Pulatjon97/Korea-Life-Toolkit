@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* Onest was drawn for Latin and Cyrillic together. Korean uses the device's own font. */
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* `dark:` applies when night mode is chosen, or when nothing is and the device is dark. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Colours come from the logo: a blue line with a yellow stop. Blue is for actions and study dates,
+ * yellow for bills, red for anything late. The timeline panel stays navy day and night.
+ */
+@theme {
+  --font-sans:
+    "Onest", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui,
+    sans-serif;
+
+  --color-ground: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #101a30;
+  --color-ink-soft: #535e78;
+  --color-rule: #d9dfea;
+  --color-field: #7b86a0;
+  --color-accent: #0b57b0;
+  --color-accent-strong: #083f82;
+  --color-accent-soft: #9abdea;
+  --color-accent-wash: #e3edfb;
+  --color-on-accent: #ffffff;
+  --color-bill: #7d5200;
+  --color-bill-wash: #fff0c4;
+  --color-alert: #c0283a;
+  --color-alert-wash: #fde7e9;
+  --color-on-alert: #ffffff;
+  --color-paid: #17704a;
+  --color-paid-wash: #dcf2e6;
+  --color-notice-wash: #fff3d0;
+
+  --color-panel: #0d1f42;
+  --color-panel-raised: #1a3363;
+  --color-panel-rule: #405a8c;
+  --color-on-panel: #f0f4ff;
+  --color-on-panel-soft: #afbedd;
+  --color-panel-date: #7fb8ff;
+  --color-panel-bill: #ffcb3d;
+  --color-panel-alert: #ff8f94;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  @variant dark {
+    --color-ground: #0a0f1c;
+    --color-surface: #131a2b;
+    --color-ink: #e9edf7;
+    --color-ink-soft: #a5afc6;
+    --color-rule: #28324a;
+    --color-field: #707c98;
+    --color-accent: #7fb2ff;
+    --color-accent-strong: #a8caff;
+    --color-accent-soft: #37578f;
+    --color-accent-wash: #172b50;
+    --color-on-accent: #071530;
+    --color-bill: #ffcf5c;
+    --color-bill-wash: #3a2f12;
+    --color-alert: #ff9a9f;
+    --color-alert-wash: #46191f;
+    --color-on-alert: #32060b;
+    --color-paid: #74d8a8;
+    --color-paid-wash: #14372a;
+    --color-notice-wash: #332a12;
+    --color-panel: #12264f;
+    --color-panel-raised: #1f3a70;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    @variant dark {
+      color-scheme: dark;
+    }
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ground text-ink antialiased;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+    line-height: 1.15;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* Korean breaks between words, not in the middle of one. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+  /* Won amounts line up in columns. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block min-h-12 w-full rounded-lg border border-field bg-surface px-3 text-base text-ink transition-[border-color,box-shadow] duration-150 focus:border-accent focus:shadow-[0_0_0_3px_var(--color-accent-wash)] focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-2 border-alert;
+  }
+  textarea.field {
+    @apply py-3;
+  }
+  .link {
+    @apply font-medium text-accent underline decoration-accent-soft decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+}
+
+/* A sheet from the right on a computer and from the bottom on a phone. */
+.sheet {
+  --from: 0 100%;
+}
+.sheet::backdrop {
+  background: rgb(8 15 35 / 0.5);
+}
+@media (width >= 40rem) {
+  .sheet {
+    --from: 100% 0;
+  }
+  .sheet[data-small] {
+    --from: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: sheet-in 320ms var(--ease-out);
+  }
+  .sheet[open]::backdrop {
+    animation: fade-in 200ms ease-out;
+  }
+  .sheet[data-small][open] {
+    animation:
+      sheet-in 220ms var(--ease-out),
+      fade-in 160ms ease-out;
+  }
+  .sheet[data-closing] {
+    animation: sheet-out 180ms ease-in forwards;
+  }
+  .sheet[data-small][data-closing] {
+    animation:
+      sheet-out 140ms ease-in forwards,
+      fade-out 140ms ease-in forwards;
+  }
+  .sheet[data-closing]::backdrop {
+    animation: fade-out 180ms ease-in forwards;
+  }
+
+  /* Bars grow from their baseline when a chart first appears. */
+  .grow-x {
+    animation: grow-x 700ms var(--ease-out) backwards;
+    transform-origin: left;
+  }
+  .grow-y {
+    animation: grow-y 700ms var(--ease-out) backwards;
+    transform-origin: bottom;
+  }
+
+  /* Night falls outwards from the switch that was pressed. */
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: reveal 520ms var(--ease-out);
+  }
+
+  .toast-in {
+    animation: toast-in 320ms var(--ease-out);
+  }
+  .toast-time {
+    animation: toast-time linear forwards;
+    transform-origin: left;
+  }
+  .draw-check {
+    stroke-dasharray: 24;
+    animation: draw 260ms ease-out backwards;
+  }
+  .swap-in {
+    animation: swap-in 240ms var(--ease-out);
+  }
+  .menu-in {
+    animation: menu-in 160ms var(--ease-out);
+    transform-origin: top right;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    translate: var(--from);
+  }
+}
+@keyframes sheet-out {
+  to {
+    translate: var(--from);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x, 100%) var(--reveal-y, 0));
+  }
+}
+@keyframes toast-in {
+  from {
+    translate: 0 1.5rem;
+    opacity: 0;
+  }
+}
+@keyframes toast-time {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+@keyframes swap-in {
+  from {
+    translate: 0 0.35em;
+    opacity: 0;
+  }
+}
+@keyframes menu-in {
+  from {
+    scale: 0.94;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Accounts and sessions (shape required by Better Auth)
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  /// IANA zone. Decides what "today" means for deadlines and overdue bills.
+  timezone      String  @default("Asia/Seoul")
+  currency      String  @default("KRW")
+  /// Whether reminders are shown on the dashboard.
+  showReminders Boolean @default(true)
+
+  sessions  Session[]
+  accounts  Account[]
+  expenses  Expense[]
+  deadlines Deadline[]
+  bills     Bill[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Password hash (scrypt). Plaintext passwords are never stored.
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
+}
+
+// ---------------------------------------------------------------------------
+// User-owned records. Every one carries a userId and is only ever queried by it.
+// ---------------------------------------------------------------------------
+
+enum ExpenseCategory {
+  SUBWAY
+  BUS
+  TAXI
+  TRAIN
+  EXPRESS_BUS
+  BIKE
+  OTHER
+}
+
+model Expense {
+  id         String          @id @default(cuid())
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Calendar date, no time and no timezone.
+  occurredOn DateTime        @db.Date
+  /// Whole won. Never a float.
+  amountKrw  Int
+  category   ExpenseCategory
+  memo       String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([userId, occurredOn])
+  @@map("expenses")
+}
+
+enum DeadlineKind {
+  TOPIK
+  KIIP
+  OTHER
+}
+
+model Deadline {
+  id                String       @id @default(cuid())
+  userId            String
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title             String
+  kind              DeadlineKind
+  /// Null while the date has not been announced.
+  eventDate         DateTime?    @db.Date
+  registrationStart DateTime?    @db.Date
+  registrationEnd   DateTime?    @db.Date
+  officialUrl       String?
+  /// The last day the user checked these dates against the official page.
+  verifiedOn        DateTime?    @db.Date
+  notes             String?
+  remindOn          DateTime?    @db.Date
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([userId, eventDate])
+  @@map("deadlines")
+}
+
+/// OVERDUE is not stored. It depends on today's date, so it is worked out when a bill is read.
+enum BillStatus {
+  UPCOMING
+  PAID
+}
+
+model Bill {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  /// Whole won. Null when the amount is not known yet.
+  amountKrw Int?
+  dueDate   DateTime     @db.Date
+  status    BillStatus   @default(UPCOMING)
+  remindOn  DateTime?    @db.Date
+  paidAt    DateTime?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  history   BillChange[]
+
+  @@index([userId, dueDate])
+  @@map("bills")
+}
+
+/// One row each time a bill is marked paid or unpaid, so a status never changes silently.
+model BillChange {
+  id        String     @id @default(cuid())
+  billId    String
+  bill      Bill       @relation(fields: [billId], references: [id], onDelete: Cascade)
+  status    BillStatus
+  changedAt DateTime   @default(now())
+
+  @@index([billId])
+  @@map("bill_changes")
+}
