@@ -17,9 +17,10 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 export const LOCALE_COOKIE = "locale";
 export const THEME_COOKIE = "theme";
 
-/** With no saved choice, the page follows the device's own setting. */
 export type Theme = "light" | "dark";
-export const THEME_COLORS: Record<Theme, string> = { light: "#f4f6fa", dark: "#0a0f1c" };
+/** The design was drawn at night, so that is what people see until they choose. */
+export const DEFAULT_THEME: Theme = "dark";
+export const THEME_COLORS: Record<Theme, string> = { light: "#f7f7fb", dark: "#0a0b12" };
 
 export const isLocale = (value: unknown): value is Locale =>
   (LOCALES as readonly unknown[]).includes(value);

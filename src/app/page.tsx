@@ -19,18 +19,18 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
-      <header className="flex h-16 items-center justify-between gap-4">
+      <header className="flex justify-between gap-4 pt-3 lg:pt-6">
         <Logo compact />
-        <div className="flex items-center gap-1.5">
-          <Preferences />
+        <div className="flex items-center gap-1.5 lg:items-start lg:gap-4">
           <Link href="/sign-in" className={buttonClass("quiet")}>
             {m.auth.signIn}
           </Link>
+          <Preferences />
         </div>
       </header>
 
       <main>
-        <section className="pt-14 pb-12 sm:pt-24 sm:pb-16">
+        <section className="pt-14 pb-12 sm:pt-20 lg:pt-10 lg:pb-14">
           <h1 className="max-w-4xl text-5xl leading-[1.02] tracking-tighter sm:text-7xl lg:text-8xl">
             {m.home.title}
           </h1>

@@ -37,11 +37,11 @@ export function CategoryBars({ categories, month }: Props) {
               <span className="flex items-center gap-2.5 pr-12">
                 <span
                   aria-hidden
-                  className="block h-2.5 min-w-1 shrink-0 rounded-full bg-accent-soft transition-[width,background-color] duration-500 ease-out group-hover:bg-accent"
+                  className="block h-1.5 min-w-1 shrink-0 transition-[width,scale] duration-500 ease-out group-hover:scale-y-160"
                   style={{ width: `${(item.totalKrw / largest) * 100}%` }}
                 >
                   <span
-                    className="grow-x block h-full rounded-full bg-accent"
+                    className="grow-x glow-fill block h-full rounded-full"
                     style={{ animationDelay: `${index * 60}ms` }}
                   />
                 </span>

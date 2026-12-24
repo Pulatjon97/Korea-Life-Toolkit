@@ -6,7 +6,7 @@ import { ExampleTimeline } from "@/components/timeline/example";
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
+      <header className="mx-auto flex w-full max-w-6xl justify-between gap-2 px-4 pt-3 lg:pt-6 sm:px-8">
         <Link href="/" className="inline-flex min-h-11 items-center">
           <Logo />
         </Link>

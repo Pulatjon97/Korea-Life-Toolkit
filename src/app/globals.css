@@ -25,55 +25,44 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* `dark:` applies when night mode is chosen, or when nothing is and the device is dark. */
-@custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
-}
+/* The server always writes the theme on <html>, so `dark:` only has to look there. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Colours come from the logo: a blue line with a yellow stop. Blue is for actions and study dates,
- * yellow for bills, red for anything late. The timeline panel stays navy day and night.
+ * One glowing line on black: pink where something is late, yellow for study dates, cyan for bills.
+ * Everything else is ink on ground, so the line stays the brightest thing on the page. By day the
+ * same three colours are deep enough to read as text on white.
  */
 @theme {
   --font-sans:
     "Onest", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui,
     sans-serif;
 
-  --color-ground: #f4f6fa;
+  --color-glow-1: #ff5d8f;
+  --color-glow-2: #ffc72c;
+  --color-glow-3: #3ad6ff;
+  --color-on-glow: #0a0b12;
+
+  --color-ground: #f7f7fb;
   --color-surface: #ffffff;
-  --color-ink: #101a30;
-  --color-ink-soft: #535e78;
-  --color-rule: #d9dfea;
-  --color-field: #7b86a0;
-  --color-accent: #0b57b0;
-  --color-accent-strong: #083f82;
-  --color-accent-soft: #9abdea;
-  --color-accent-wash: #e3edfb;
+  --color-ink: #10111b;
+  --color-ink-soft: #575b75;
+  --color-rule: #dedfea;
+  --color-field: #7f839d;
+  --color-accent: #006c8a;
+  --color-accent-strong: #00536b;
+  --color-accent-soft: #8fc9da;
+  --color-accent-wash: #def2f8;
   --color-on-accent: #ffffff;
-  --color-bill: #7d5200;
-  --color-bill-wash: #fff0c4;
-  --color-alert: #c0283a;
-  --color-alert-wash: #fde7e9;
+  --color-date: #875a00;
+  --color-bill: #006c8a;
+  --color-alert: #c91d57;
+  --color-alert-wash: #fde5ed;
   --color-on-alert: #ffffff;
   --color-paid: #17704a;
   --color-paid-wash: #dcf2e6;
-  --color-notice-wash: #fff3d0;
-
-  --color-panel: #0d1f42;
-  --color-panel-raised: #1a3363;
-  --color-panel-rule: #405a8c;
-  --color-on-panel: #f0f4ff;
-  --color-on-panel-soft: #afbedd;
-  --color-panel-date: #7fb8ff;
-  --color-panel-bill: #ffcb3d;
-  --color-panel-alert: #ff8f94;
+  --color-toast: #1b1d2b;
+  --color-toast-raised: #2f3246;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
@@ -83,34 +72,134 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
-  @variant dark {
-    --color-ground: #0a0f1c;
-    --color-surface: #131a2b;
-    --color-ink: #e9edf7;
-    --color-ink-soft: #a5afc6;
-    --color-rule: #28324a;
-    --color-field: #707c98;
-    --color-accent: #7fb2ff;
-    --color-accent-strong: #a8caff;
-    --color-accent-soft: #37578f;
-    --color-accent-wash: #172b50;
-    --color-on-accent: #071530;
-    --color-bill: #ffcf5c;
-    --color-bill-wash: #3a2f12;
-    --color-alert: #ff9a9f;
-    --color-alert-wash: #46191f;
-    --color-on-alert: #32060b;
-    --color-paid: #74d8a8;
-    --color-paid-wash: #14372a;
-    --color-notice-wash: #332a12;
-    --color-panel: #12264f;
-    --color-panel-raised: #1f3a70;
-  }
+[data-theme="dark"] {
+  --color-ground: #0a0b12;
+  --color-surface: #141622;
+  --color-ink: #f0f1fc;
+  --color-ink-soft: #a0a5c0;
+  --color-rule: #232637;
+  --color-field: #6b708c;
+  --color-accent: #5fdcff;
+  --color-accent-strong: #9be9ff;
+  --color-accent-soft: #235a6d;
+  --color-accent-wash: #10303d;
+  --color-on-accent: #03151c;
+  --color-date: #ffc72c;
+  --color-bill: #5fdcff;
+  --color-alert: #ff7fa6;
+  --color-alert-wash: #43172a;
+  --color-on-alert: #2e0413;
+  --color-paid: #74d8a8;
+  --color-paid-wash: #14372a;
+  --color-toast: #262a3d;
+  --color-toast-raised: #3a3f58;
+}
+
+/* Typed, so that the colours themselves can fade when day turns to night. */
+@property --color-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-rule {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-accent-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-alert-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-paid-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-ink-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-field {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-accent-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-date {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-bill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-alert {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-on-alert {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-paid {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-toast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
+}
+@property --color-toast-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #808080;
 }
 
 @layer base {
   html {
+    --sky-time: 3800ms;
     color-scheme: light;
     @variant dark {
       color-scheme: dark;
@@ -150,6 +239,43 @@
 }
 
 @layer components {
+  /* Behind everything: stars at night, and the sun or moon while one takes over from the other. */
+  .sky {
+    @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+  }
+  .stars {
+    @apply absolute inset-0 size-full opacity-0 dark:opacity-100;
+  }
+  .dawn,
+  .dusk {
+    @apply absolute inset-0 opacity-0;
+    background: radial-gradient(
+      ellipse 90% 95% at 40% 100%,
+      rgb(255 141 90 / 0.8),
+      rgb(255 170 90 / 0.4) 40%,
+      rgb(196 110 170 / 0.32) 75%,
+      rgb(120 110 210 / 0.28)
+    );
+  }
+  .dusk {
+    background: radial-gradient(
+      ellipse 90% 95% at 40% 100%,
+      rgb(214 120 170 / 0.6),
+      rgb(130 100 200 / 0.4) 45%,
+      rgb(60 70 170 / 0.4)
+    );
+  }
+  .sun,
+  .moon {
+    @apply absolute top-0 left-0;
+  }
+  .sun > *,
+  .moon > * {
+    @apply size-28 opacity-0 sm:size-40;
+  }
+  .glow-fill {
+    background-image: linear-gradient(90deg, var(--color-glow-1), var(--color-glow-2));
+  }
   .field {
     @apply block min-h-12 w-full rounded-lg border border-field bg-surface px-3 text-base text-ink transition-[border-color,box-shadow] duration-150 focus:border-accent focus:shadow-[0_0_0_3px_var(--color-accent-wash)] focus:outline-none;
   }
@@ -169,7 +295,7 @@
   --from: 0 100%;
 }
 .sheet::backdrop {
-  background: rgb(8 15 35 / 0.5);
+  background: rgb(4 5 10 / 0.6);
 }
 @media (width >= 40rem) {
   .sheet {
@@ -209,17 +335,76 @@
     animation: grow-x 700ms var(--ease-out) backwards;
     transform-origin: left;
   }
+  /* The line draws itself from today outwards, then its stops appear. */
+  .draw-line {
+    animation: draw-line 1400ms var(--ease-out) backwards;
+  }
+  .pop-in {
+    animation: pop-in 320ms var(--ease-out) backwards;
+  }
   .grow-y {
     animation: grow-y 700ms var(--ease-out) backwards;
     transform-origin: bottom;
   }
 
-  /* Night falls outwards from the switch that was pressed. */
-  ::view-transition-old(root) {
-    animation: none;
+  /*
+   * Night falls and day breaks slowly (`toggleTheme` sets `data-turning` while it happens). The
+   * background takes the whole time. Text changes over quickly in the middle, when both the old and
+   * the new colour can be read on the grey between them.
+   */
+  [data-turning] {
+    transition:
+      --color-ground var(--sky-time) ease-in-out,
+      --color-surface var(--sky-time) ease-in-out,
+      --color-rule var(--sky-time) ease-in-out,
+      --color-accent-wash var(--sky-time) ease-in-out,
+      --color-alert-wash var(--sky-time) ease-in-out,
+      --color-paid-wash var(--sky-time) ease-in-out,
+      --color-ink 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-ink-soft 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-field 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-accent 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-accent-strong 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-accent-soft 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-on-accent 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-date 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-bill 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-alert 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-on-alert 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-paid 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-toast 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms),
+      --color-toast-raised 240ms ease-in-out calc(var(--sky-time) / 2 - 120ms);
   }
-  ::view-transition-new(root) {
-    animation: reveal 520ms var(--ease-out);
+  /* Colours follow the tokens directly. Their own transitions would trail behind. */
+  [data-turning] :not(.own-colors, .own-colors *) {
+    transition-property: translate, transform, opacity, scale, rotate, width !important;
+  }
+  .stars {
+    transition: opacity calc(var(--sky-time) * 0.6) ease-in-out;
+  }
+  [data-theme="dark"] .stars {
+    transition-delay: calc(var(--sky-time) * 0.4);
+  }
+  .twinkle {
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+
+  /* The sun or the moon climbs from below the page and settles into the switch. */
+  [data-turning="light"] .sun,
+  [data-turning="dark"] .moon {
+    animation: rise-across var(--sky-time) cubic-bezier(0.6, 0, 0.5, 1) both;
+  }
+  [data-turning="light"] .sun > *,
+  [data-turning="dark"] .moon > * {
+    animation: rise-up var(--sky-time) cubic-bezier(0.3, 0.1, 0.4, 1) both;
+  }
+  [data-turning="light"] .sun-rays {
+    animation: turn var(--sky-time) linear;
+    transform-origin: center;
+  }
+  [data-turning="light"] .dawn,
+  [data-turning="dark"] .dusk {
+    animation: horizon var(--sky-time) ease-in-out;
   }
 
   .toast-in {
@@ -274,17 +459,62 @@
     transform: scaleX(0);
   }
 }
+@keyframes draw-line {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+@keyframes pop-in {
+  from {
+    scale: 0;
+  }
+}
 @keyframes grow-y {
   from {
     transform: scaleY(0);
   }
 }
-@keyframes reveal {
+@keyframes rise-across {
   from {
-    clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0));
+    translate: 38vw 0;
   }
   to {
-    clip-path: circle(150vmax at var(--reveal-x, 100%) var(--reveal-y, 0));
+    translate: var(--switch-x) 0;
+  }
+}
+@keyframes rise-up {
+  from {
+    translate: -50% 105vh;
+    scale: 1;
+  }
+  70% {
+    scale: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    translate: -50% calc(var(--switch-y) - 50%);
+    scale: 0.15;
+    opacity: 0;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 90deg;
+  }
+}
+@keyframes horizon {
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.15;
   }
 }
 @keyframes toast-in {

@@ -135,6 +135,7 @@ export const en = {
     notAnnounced: "Date not announced yet",
   },
   route: {
+    about: "The line rises when more is due close together.",
     free: "Nothing on this day.",
     previous: "Previous date",
     next: "Next date",

@@ -109,7 +109,7 @@ export function FilterTabs({ label, name, value, options }: FilterProps) {
       <span
         aria-hidden
         data-indicator
-        className="absolute inset-y-1 left-0 rounded-lg bg-surface opacity-0 transition-[transform,width] duration-300 ease-out"
+        className="absolute top-0 left-0 h-(--height) rounded-lg bg-surface dark:bg-ink/15 opacity-0 transition-[transform,width] duration-300 ease-out"
       />
       {options.map((option) => {
         const current = option.value === value;

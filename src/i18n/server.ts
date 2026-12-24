@@ -1,7 +1,14 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
-import { isTheme, LOCALE_COOKIE, pickLocale, type Theme, THEME_COOKIE } from "./config";
+import {
+  DEFAULT_THEME,
+  isTheme,
+  LOCALE_COOKIE,
+  pickLocale,
+  type Theme,
+  THEME_COOKIE,
+} from "./config";
 import { formatters } from "./format";
 import { messages } from "./messages";
 
@@ -12,8 +19,7 @@ export const getI18n = cache(async () => {
   return { locale, m: messages[locale], f: formatters(locale) };
 });
 
-/** The saved theme, or undefined when the page should follow the device. */
-export async function getTheme(): Promise<Theme | undefined> {
+export async function getTheme(): Promise<Theme> {
   const saved = (await cookies()).get(THEME_COOKIE)?.value;
-  return isTheme(saved) ? saved : undefined;
+  return isTheme(saved) ? saved : DEFAULT_THEME;
 }

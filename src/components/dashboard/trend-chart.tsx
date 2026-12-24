@@ -57,12 +57,14 @@ export function TrendChart({ points, current, category }: Props) {
                   <span
                     className={cx(
                       "relative block w-3/5 max-w-12 rounded-t-md transition-[height,background-color] duration-500 ease-out",
-                      isShown ? "bg-accent" : "bg-accent-soft",
+                      isShown
+                        ? "bg-linear-to-t from-glow-1 to-glow-2"
+                        : "bg-linear-to-t from-ink/12 to-ink/20",
                     )}
                     style={{ height: `${(point.totalKrw / max) * 100}%` }}
                   >
                     <span
-                      className="grow-y absolute inset-0 rounded-t-md bg-inherit"
+                      className="grow-y absolute inset-0 rounded-t-md [background-image:inherit]"
                       style={{ animationDelay: `${index * 50}ms` }}
                     />
                     {isShown && (

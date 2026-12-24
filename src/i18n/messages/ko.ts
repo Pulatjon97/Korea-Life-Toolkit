@@ -122,6 +122,7 @@ export const ko: Messages = {
     notAnnounced: "날짜가 아직 발표되지 않음",
   },
   route: {
+    about: "일정이 몰릴수록 선이 올라갑니다.",
     free: "이날은 일정이 없습니다.",
     previous: "이전 날짜",
     next: "다음 날짜",

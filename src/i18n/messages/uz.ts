@@ -132,6 +132,7 @@ export const uz: Messages = {
     notAnnounced: "Sana hali eʼlon qilinmagan",
   },
   route: {
+    about: "Muhim sanalar bir-biriga yaqin boʻlsa, chiziq koʻtariladi.",
     free: "Bu kunda hech narsa yoʻq.",
     previous: "Oldingi sana",
     next: "Keyingi sana",

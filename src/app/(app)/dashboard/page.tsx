@@ -44,12 +44,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
   return (
     <>
-      <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+      <header className="mb-10 flex flex-wrap items-start justify-between gap-x-6 gap-y-5">
         <div>
-          <h1 className="text-4xl wrap-anywhere sm:text-5xl">
+          <h1 className="text-2xl wrap-anywhere sm:text-3xl">
             {greeting(hourIn(user.timezone), m.dashboard)(user.name)}
           </h1>
-          <p className="mt-2 text-ink-soft">{f.date(today)}</p>
+          <p className="mt-1 text-ink-soft">{f.date(today)}</p>
         </div>
         <div className="flex flex-wrap gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:*:first:col-span-2">
           <AddExpense today={today} />
@@ -80,10 +80,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             {reminders.length > 0 && (
               <section
                 aria-labelledby="reminders"
-                className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-2xl bg-notice-wash px-5 py-3 sm:px-8"
+                className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-rule pt-3"
               >
                 <h2 id="reminders" className="flex items-center gap-2 text-base">
-                  <Bell size={17} aria-hidden />
+                  <Bell size={17} aria-hidden className="text-date" />
                   {m.dashboard.reminders}
                 </h2>
                 <ul className="flex flex-wrap gap-x-6">
@@ -109,10 +109,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             )}
           </div>
 
-          <section
-            aria-labelledby="transport"
-            className="rounded-2xl bg-surface px-5 py-6 sm:px-8 sm:py-8"
-          >
+          <section aria-labelledby="transport" className="border-t border-rule pt-10">
             <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
               <h2 id="transport" className="text-2xl">
                 {m.dashboard.transportIn(f.monthName(month))}
@@ -145,7 +142,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             </div>
           </section>
 
-          <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+          <div className="grid gap-x-16 gap-y-14 border-t border-rule pt-10 lg:grid-cols-2">
             <section aria-labelledby="bills">
               <div className="mb-2 flex items-baseline justify-between gap-4">
                 <h2 id="bills" className="text-2xl">

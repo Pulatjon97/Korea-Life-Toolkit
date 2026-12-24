@@ -6,6 +6,8 @@ const MIN_BEHIND = 3;
 const MAX_BEHIND = 14;
 /** How close, in days, the pointer has to be for the line to settle on a stop. */
 const SNAP = 1.5;
+/** How far, in days, one stop lifts the line around it. */
+const SPREAD = 4;
 
 export type Mark = Stop & { day: number };
 
@@ -38,5 +40,20 @@ export function buildScale(stops: Stop[], today: IsoDate) {
     return nearest ? nearest.day : Math.round(exact);
   }
 
-  return { marks, days, start, place, percent, dayAt };
+  const raw = (day: number) =>
+    marks.reduce((sum, mark) => sum + Math.exp(-(((day - place(mark.day)) / SPREAD) ** 2)), 0);
+  const peak = Math.max(1, ...days.map(({ day }) => raw(day)));
+  /** How busy a day and the ones around it are, from 0 to 1. This is the height of the line. */
+  const height = (day: number) => raw(place(day)) / peak;
+
+  /** The line itself, in a box 1000 wide and 100 high with 0 at the top. */
+  function path(): string {
+    const points = [];
+    for (let day = start; day <= DAYS_AHEAD; day += 0.5) {
+      points.push(`${(percent(day) * 10).toFixed(1)} ${(100 - height(day) * 100).toFixed(1)}`);
+    }
+    return `M${points.join("L")}`;
+  }
+
+  return { marks, days, start, place, percent, dayAt, height, path };
 }

@@ -37,18 +37,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toast && (
           <div
             key={toast.id}
-            className="toast-in pointer-events-auto relative flex min-h-13 items-center gap-1 overflow-hidden rounded-lg bg-panel py-1 pr-1 pl-4 font-medium text-on-panel shadow-[0_16px_40px_-16px_rgb(8_15_35/0.6)]"
+            className="toast-in pointer-events-auto relative flex min-h-13 items-center gap-1 overflow-hidden rounded-lg bg-toast py-1 pr-1 pl-4 font-medium text-white shadow-[0_16px_40px_-16px_rgb(8_15_35/0.6)]"
           >
             <span
               aria-hidden
-              className="toast-time absolute inset-x-0 bottom-0 h-0.5 bg-panel-date"
+              className="toast-time absolute inset-x-0 bottom-0 h-0.5 bg-glow-2"
               style={{ animationDuration: `${VISIBLE_MS}ms` }}
             />
             {toast.message}
             {toast.action && (
               <button
                 type="button"
-                className="min-h-11 rounded-md px-3 text-panel-date transition-colors hover:bg-panel-raised focus-visible:outline-panel-date"
+                className="min-h-11 rounded-md px-3 text-glow-2 transition-colors hover:bg-toast-raised focus-visible:outline-glow-2"
                 onClick={() => {
                   hide();
                   void toast.action!.run();
@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               aria-label={m.common.dismiss}
-              className="inline-flex size-11 items-center justify-center rounded-md transition-colors hover:bg-panel-raised focus-visible:outline-panel-date"
+              className="inline-flex size-11 items-center justify-center rounded-md transition-colors hover:bg-toast-raised focus-visible:outline-glow-2"
               onClick={hide}
             >
               <X size={18} aria-hidden />

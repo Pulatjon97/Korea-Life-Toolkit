@@ -1,10 +1,10 @@
 import { cx } from "@/lib/cx";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 active:scale-97 disabled:opacity-60 disabled:active:scale-100";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 active:scale-97 disabled:opacity-60 disabled:active:scale-100";
 
 const variants = {
-  primary: "bg-accent text-on-accent hover:bg-accent-strong",
+  primary: "bg-ink text-ground hover:bg-ink/85",
   secondary: "border border-rule bg-surface text-ink hover:border-field",
   danger: "bg-alert text-on-alert hover:brightness-110",
   quiet: "text-ink hover:bg-ink/7",

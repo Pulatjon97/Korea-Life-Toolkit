@@ -210,7 +210,7 @@ describe("language and theme", () => {
   });
 
   test("the theme button switches back and forth and remembers", async () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true })); // The device is dark.
+    // Night is what people see until they choose.
     render(<Preferences />);
     const button = screen.getByRole("button", { name: /mode/ });
     await userEvent.click(button);

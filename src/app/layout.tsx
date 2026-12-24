@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Sky } from "@/components/sky";
 import { ToastProvider } from "@/components/ui/toast";
 import { LocaleProvider } from "@/i18n/client";
 import { THEME_COLORS } from "@/i18n/config";
@@ -14,16 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  const theme = await getTheme();
-  return {
-    viewportFit: "cover",
-    themeColor: theme
-      ? THEME_COLORS[theme]
-      : [
-          { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
-          { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
-        ],
-  };
+  return { viewportFit: "cover", themeColor: THEME_COLORS[await getTheme()] };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -31,6 +23,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={locale} data-theme={await getTheme()}>
       <body>
+        <Sky />
         <LocaleProvider locale={locale}>
           <ToastProvider>{children}</ToastProvider>
         </LocaleProvider>

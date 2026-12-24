@@ -33,4 +33,15 @@ describe("the timeline's scale", () => {
     expect(dayAt(-1)).toBe(-3);
     expect(dayAt(2)).toBe(60);
   });
+
+  test("the line is highest where most is due, and flat with nothing", () => {
+    const busy = buildScale(
+      [stop("2026-12-29"), stop("2026-12-30"), stop("2026-12-31"), stop("2027-02-02")],
+      today,
+    );
+    expect(busy.height(6)).toBeCloseTo(1);
+    expect(busy.height(40)).toBeLessThan(busy.height(6));
+    expect(busy.height(40)).toBeGreaterThan(busy.height(25));
+    expect(buildScale([], today).height(10)).toBe(0);
+  });
 });

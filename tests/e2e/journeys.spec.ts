@@ -161,19 +161,30 @@ async function expectNoSidewaysScroll(page: Page, locale: string) {
   }
 }
 
-test("language and night mode are remembered", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+test("language and theme are remembered", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: /^Language/ }).click();
   await page.getByRole("menuitemradio", { name: "Русский" }).click();
   await expect(page.getByRole("link", { name: "Войти" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
 
-  await page.getByRole("button", { name: "Ночной режим" }).click();
+  await page.getByRole("button", { name: "Дневной режим" }).click();
   await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("button", { name: "Ночной режим" })).toBeVisible();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 247, 251)");
+
+  // Night is on the left: slide the knob there.
+  const box = (await page.getByRole("button", { name: "Ночной режим" }).boundingBox())!;
+  await page.mouse.move(box.x + box.width - 14, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.getByRole("button", { name: "Дневной режим" })).toBeVisible();
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 15, 28)");
+  await expect(page.locator("html")).toHaveAttribute("data-turning", "dark");
+  await expect(page.locator("html")).not.toHaveAttribute("data-turning");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 11, 18)");
 });
 
 test("account deletion erases the account", async ({ page }) => {

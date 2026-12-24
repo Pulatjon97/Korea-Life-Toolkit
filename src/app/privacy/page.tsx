@@ -18,7 +18,7 @@ export default async function PrivacyPage() {
   ];
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 sm:px-8">
-      <div className="flex h-16 items-center justify-between gap-2">
+      <div className="flex justify-between gap-2 pt-3 lg:pt-6">
         <Link href="/" className="inline-flex min-h-11 items-center rounded">
           <Logo />
         </Link>

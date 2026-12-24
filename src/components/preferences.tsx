@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Globe, Moon, Sun } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useI18n } from "@/i18n/client";
@@ -8,10 +8,13 @@ import { type Locale, LOCALE_NAMES, LOCALES } from "@/i18n/config";
 import { cx } from "@/lib/cx";
 import { saveLocale, toggleTheme } from "@/lib/preferences";
 
-/** Language and day or night. Sits at the top right of every page. */
+/**
+ * Language and day or night, at the top right of every page. One above the other on a computer, side
+ * by side in the narrow bar of a phone.
+ */
 export function Preferences() {
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5 lg:flex-col lg:items-stretch lg:gap-2">
       <LanguageMenu />
       <ThemeSwitch />
     </div>
@@ -74,8 +77,8 @@ function LanguageMenu() {
         aria-label={`${m.common.language}: ${LOCALE_NAMES[locale]}`}
         onClick={() => setOpen(!open)}
         className={cx(
-          "inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-ink/7",
-          open && "bg-ink/7",
+          "inline-flex h-11 w-18 items-center justify-center gap-2 rounded-xl border bg-surface text-sm font-semibold transition-colors hover:border-field",
+          open ? "border-field" : "border-rule",
         )}
       >
         <Globe
@@ -83,9 +86,7 @@ function LanguageMenu() {
           aria-hidden
           className={cx("transition-transform duration-500", (open || pending) && "rotate-90")}
         />
-        <span aria-hidden className="max-sm:hidden">
-          {LOCALE_NAMES[locale]}
-        </span>
+        <span aria-hidden>{locale.toUpperCase()}</span>
       </button>
       {open && (
         <div
@@ -120,32 +121,110 @@ function LanguageMenu() {
   );
 }
 
-/**
- * Both labels are in the page and CSS shows the right one. The server can't know whether a device
- * is set to dark, so this avoids a switch in the wrong position on the first paint.
- */
+/** How far the knob travels, in pixels: the switch is 56 wide and the knob, with its gaps, 28. */
+const TRAVEL = 28;
+
+/** Night on the left, day on the right. Tap it, or slide the knob across. */
 function ThemeSwitch() {
   const { m } = useI18n();
+  const knob = useRef<HTMLSpanElement>(null);
+  const drag = useRef({ startX: 0, from: 0, x: 0, active: false, moved: false });
+
+  function flip(button: HTMLElement) {
+    const box = button.getBoundingClientRect();
+    toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+  }
+
+  function start(event: React.PointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0) return;
+    const from = document.documentElement.dataset.theme === "light" ? TRAVEL : 0;
+    drag.current = { startX: event.clientX, from, x: from, active: true, moved: false };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function move(event: React.PointerEvent) {
+    const now = drag.current;
+    const distance = event.clientX - now.startX;
+    if (!now.active || (!now.moved && Math.abs(distance) < 4)) return;
+    now.moved = true;
+    now.x = Math.min(TRAVEL, Math.max(0, now.from + distance));
+    knob.current!.style.transition = "none";
+    knob.current!.style.translate = `${now.x}px`;
+  }
+
+  function end(event: React.PointerEvent<HTMLButtonElement>) {
+    const now = drag.current;
+    if (!now.active) return;
+    now.active = false;
+    if (!now.moved) return; // A tap. The click that follows handles it.
+    const side = event.type === "pointerup" && now.x > TRAVEL / 2 ? TRAVEL : 0;
+    const target = event.type === "pointerup" ? side : now.from;
+    knob.current!.style.transition = "";
+    knob.current!.style.translate = `${target}px`;
+    if (target !== now.from) flip(event.currentTarget);
+  }
+
   return (
     <button
       type="button"
+      onPointerDown={start}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
       onClick={(event) => {
-        const box = event.currentTarget.getBoundingClientRect();
-        toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+        // A slide ends in a click too, and has already done its work. Keys have no `detail`.
+        if (drag.current.moved && event.detail !== 0) return;
+        knob.current!.style.translate = "";
+        flip(event.currentTarget);
       }}
-      className="inline-flex h-10 items-center rounded-full"
+      // The invisible edge keeps it easy to hit with a thumb.
+      className="own-colors relative h-7 w-14 shrink-0 cursor-pointer touch-pan-y rounded-full border border-[#8cc4de] bg-[#c9e9f8] transition-colors duration-300 select-none before:absolute before:-inset-x-1 before:-inset-y-2 max-lg:mx-1 lg:self-center dark:border-field dark:bg-[#1c2036]"
     >
       <span
+        ref={knob}
         aria-hidden
-        className="relative block h-7 w-13 rounded-full bg-accent-soft transition-colors duration-300"
+        className="absolute top-0.5 left-0.5 grid size-5.5 translate-x-7 place-items-center rounded-full bg-white shadow-sm transition-[translate,background-color] duration-300 ease-out dark:translate-x-0 dark:bg-[#343a5c]"
       >
-        <span className="absolute top-0.5 left-0.5 flex size-6 items-center justify-center rounded-full bg-surface text-ink transition-transform duration-300 ease-out dark:translate-x-6">
-          <Sun size={14} className="dark:hidden" />
-          <Moon size={14} className="hidden dark:block" />
+        <span className="col-start-1 row-start-1 transition-opacity duration-300 dark:opacity-0">
+          <SunAndCloud />
+        </span>
+        <span className="col-start-1 row-start-1 opacity-0 transition-opacity duration-300 dark:opacity-100">
+          <Crescent />
         </span>
       </span>
       <span className="sr-only dark:hidden">{m.common.nightMode}</span>
       <span className="sr-only hidden dark:block">{m.common.dayMode}</span>
     </button>
+  );
+}
+
+function SunAndCloud() {
+  return (
+    <svg viewBox="0 0 32 28" className="h-4 w-4.5 overflow-visible">
+      <g>
+        <circle cx="20" cy="11" r="5.5" fill="#ffb700" />
+        <path
+          d="M20 2.6V.8M25.9 5.1l1.3-1.3M28.4 11h1.8M25.9 16.9l1.3 1.3M14.1 5.1l-1.3-1.3"
+          stroke="#ffb700"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </g>
+      <path
+        d="M8.5 25a5.5 5.5 0 0 1-.6-10.97 7 7 0 0 1 13.2 1.6A4.75 4.75 0 0 1 20.75 25Z"
+        fill="#fff"
+        stroke="#10111b"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Crescent() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 drop-shadow-[0_0_4px_rgb(255_233_92/0.6)]">
+      <path d="M20.5 14.6A9 9 0 1 1 9.4 3.5a7.2 7.2 0 0 0 11.1 11.1Z" fill="#ffe95c" />
+    </svg>
   );
 }

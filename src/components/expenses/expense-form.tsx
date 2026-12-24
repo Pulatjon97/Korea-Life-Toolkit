@@ -76,7 +76,7 @@ export function ExpenseForm({ today, expense, onDone }: Props) {
           {EXPENSE_CATEGORIES.map((category) => (
             <label
               key={category}
-              className="flex min-h-12 cursor-pointer flex-col justify-center rounded-lg border border-field px-3 py-1.5 leading-tight font-semibold transition-[background-color,border-color,color,scale] duration-150 hover:border-accent active:scale-97 has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+              className="flex min-h-12 cursor-pointer flex-col justify-center rounded-lg border border-field px-3 py-1.5 leading-tight font-semibold transition-[background-color,border-color,color,scale] duration-150 hover:border-accent active:scale-97 has-checked:border-ink has-checked:bg-ink has-checked:text-ground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
             >
               <input
                 type="radio"

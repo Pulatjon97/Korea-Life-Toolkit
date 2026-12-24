@@ -18,7 +18,8 @@ export function useIndicator<T extends HTMLElement>(current: string) {
       const from = list.getBoundingClientRect();
       const to = item.getBoundingClientRect();
       marker.style.width = `${to.width}px`;
-      marker.style.transform = `translateX(${to.left - from.left + list.scrollLeft}px)`;
+      marker.style.setProperty("--height", `${to.height}px`);
+      marker.style.transform = `translate(${to.left - from.left + list.scrollLeft}px, ${to.top - from.top}px)`;
     };
     place();
     // Text changes width with the language, and when the font arrives.

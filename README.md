@@ -29,11 +29,11 @@ To use your own PostgreSQL, change `DATABASE_URL` in `.env` before running `npm 
 - **Transport expenses.** Add, edit, filter and delete, with undo. Monthly totals, category breakdown, six-month trend and comparison with the month before.
 - **Study deadlines.** Exam date, registration window, official link, notes, and the day you last checked the dates.
 - **Bills.** Upcoming, overdue and paid, with an optional amount. Each payment change is kept in a history.
-- **Dashboard.** The next 60 days on a timeline drawn to scale, with Korean D-day counts. Drag along it, use the arrows, or choose a date from the list.
+- **Dashboard.** The next 60 days as one glowing line that rises where more is due, with Korean D-day counts. Drag along it, use the arrows, or choose a date from the list.
 - **Reminders** on the dashboard from the day you choose.
 - **Accounts.** Sign up, sign in, password reset, password change, and full account deletion.
 - **Four languages.** English, 한국어, Oʻzbekcha and Русский, including dates, form errors and the password reset email. A first visit follows the browser's language.
-- **Day and night mode.** Follows the device until you choose one.
+- **Night and day mode.** Night first, and it remembers your choice. The sun or the moon rises slowly when you switch.
 - **Korean terms** you'll meet on official exam pages and bills, with romanization.
 
 ## How it's built

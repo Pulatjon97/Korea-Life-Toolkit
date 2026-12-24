@@ -136,9 +136,9 @@ function RegistrationBar({ deadline, today }: { deadline: DeadlineDto; today: Is
   const total = daysBetween(start, end) + 1;
   const gone = daysBetween(start, today) + 1;
   return (
-    <div aria-hidden className="mt-2.5 h-1.5 rounded-full bg-accent-wash">
+    <div aria-hidden className="mt-2.5 h-1.5 rounded-full bg-ink/10">
       <div
-        className="grow-x h-full rounded-full bg-accent"
+        className="grow-x glow-fill h-full rounded-full"
         style={{ width: `${(gone / total) * 100}%` }}
       />
     </div>
