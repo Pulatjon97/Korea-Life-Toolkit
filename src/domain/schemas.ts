@@ -127,6 +127,11 @@ export const settingsSchema = z.object({
 });
 export type SettingsInput = z.output<typeof settingsSchema>;
 
+/** In the Android app nobody has to give a name. */
+export const deviceSettingsSchema = settingsSchema.extend({
+  name: z.string().trim().max(80, key("max80")),
+});
+
 const month = z.string().refine(isIsoMonth, key("monthFormat"));
 
 export const monthQuerySchema = z.object({ month: month.optional() });

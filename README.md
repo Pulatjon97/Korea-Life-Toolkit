@@ -22,7 +22,19 @@ npm run dev
 
 Open <http://localhost:3000> and choose **Try the demo account**, or sign in with `demo@example.com` / `seoul-demo-2026`.
 
+To try it on a phone or tablet, connect it to the same Wi-Fi and open the "Network" address that `npm run dev` prints, for example `http://192.168.1.100:3000`.
+
 To use your own PostgreSQL, change `DATABASE_URL` in `.env` before running `npm run setup`.
+
+## Android app
+
+The same screens as an app that works without the internet, an account or a server. Records stay in one private file on the device.
+
+```bash
+npm run android   # writes android/build/korea-life-toolkit.apk
+```
+
+`android/app` bundles the pages, services and validation from `src` and swaps only what needs a server: the database, the session and the router. `android/shell` is the small Android part around it. The first lines of `android/build.sh` list the tools it needs. It asks for no permissions, so it can't go online.
 
 ## What it does
 

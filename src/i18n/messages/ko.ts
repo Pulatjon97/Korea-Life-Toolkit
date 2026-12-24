@@ -99,9 +99,9 @@ export const ko: Messages = {
     after: "에서 확인할 수 있습니다.",
   },
   dashboard: {
-    morning: (name) => `${name}님, 좋은 아침이에요`,
-    afternoon: (name) => `${name}님, 좋은 오후예요`,
-    evening: (name) => `${name}님, 좋은 저녁이에요`,
+    morning: (name) => (name ? `${name}님, 좋은 아침이에요` : "좋은 아침이에요"),
+    afternoon: (name) => (name ? `${name}님, 좋은 오후예요` : "좋은 오후예요"),
+    evening: (name) => (name ? `${name}님, 좋은 저녁이에요` : "좋은 저녁이에요"),
     emptyTitle: "아직 기록이 없습니다",
     emptyText:
       "최근에 탄 버스나 지하철, 준비 중인 시험, 매달 오는 청구서를 추가해 보세요. 저장하면 바로 여기에 표시됩니다.",
@@ -309,6 +309,13 @@ export const ko: Messages = {
     delete: (name) => `${name} 삭제`,
     remindFrom: "알림 시작일",
     reminderFrom: (date) => `${date}부터 알림`,
+  },
+  device: {
+    text: "입력한 내용은 모두 이 기기에 저장되며 인터넷 없이도 쓸 수 있습니다. 앱을 삭제하면 함께 지워집니다.",
+    erase: "모두 지우기",
+    eraseTitle: "모두 지울까요?",
+    eraseText: "이 앱의 모든 지출, 일정, 청구서가 즉시 지워집니다. 되돌릴 수 없습니다.",
+    erased: "모두 지웠습니다",
   },
   settings: {
     title: "설정",

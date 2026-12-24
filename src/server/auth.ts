@@ -4,6 +4,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { MIN_PASSWORD } from "@/components/auth/rules";
 import { DEMO_EMAIL } from "@/lib/demo";
+import { siteOrigins } from "@/lib/dev-network";
 import { DEFAULT_LOCALE, localeOf } from "@/i18n/config";
 import { DEFAULT_TIMEZONE } from "@/domain/dates";
 import { db } from "./db";
@@ -19,6 +20,7 @@ const DEMO_LOCKED = { code: "DEMO_LOCKED", message: "The demo account is shared.
 export const auth = betterAuth({
   appName: "Korea Life Toolkit",
   baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins: process.env.BETTER_AUTH_URL ? siteOrigins(process.env.BETTER_AUTH_URL) : [],
   secret: process.env.BETTER_AUTH_SECRET,
   database: prismaAdapter(db, { provider: "postgresql" }),
   telemetry: { enabled: false },

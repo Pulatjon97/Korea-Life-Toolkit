@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { settingsSchema } from "@/domain/schemas";
+import { type deviceSettingsSchema, settingsSchema } from "@/domain/schemas";
 import { useI18n } from "@/i18n/client";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -12,15 +12,16 @@ import { useForm } from "@/components/ui/use-form";
 type Props = {
   settings: { name: string; timezone: string; showReminders: boolean };
   timezones: string[];
+  schema?: typeof settingsSchema | typeof deviceSettingsSchema;
 };
 
-export function SettingsForm({ settings, timezones }: Props) {
+export function SettingsForm({ settings, timezones, schema = settingsSchema }: Props) {
   const { m } = useI18n();
   const router = useRouter();
   const toast = useToast();
   const { values, set, errors, formError, busy, formProps } = useForm({
     initial: settings,
-    schema: settingsSchema,
+    schema,
     toInput: (form) => form,
     onSubmit: async (input) => {
       await api("PATCH", "/api/settings", input);

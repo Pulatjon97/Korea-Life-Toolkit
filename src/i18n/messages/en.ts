@@ -111,9 +111,10 @@ export const en = {
     after: " lists what’s stored.",
   },
   dashboard: {
-    morning: (name: string) => `Good morning, ${name}`,
-    afternoon: (name: string) => `Good afternoon, ${name}`,
-    evening: (name: string) => `Good evening, ${name}`,
+    // The Android app may not know a name.
+    morning: (name: string) => (name ? `Good morning, ${name}` : "Good morning"),
+    afternoon: (name: string) => (name ? `Good afternoon, ${name}` : "Good afternoon"),
+    evening: (name: string) => (name ? `Good evening, ${name}` : "Good evening"),
     emptyTitle: "Nothing here yet",
     emptyText:
       "Add your last bus or subway ride, the next exam you’re preparing for, or a bill that arrives every month. Each one shows up here as soon as you save it.",
@@ -327,6 +328,15 @@ export const en = {
     delete: (name: string) => `Delete ${name}`,
     remindFrom: "Remind me from",
     reminderFrom: (date: string) => `Reminder from ${date}`,
+  },
+  /** Only in the Android app. */
+  device: {
+    text: "Everything you enter is kept on this device and works without the internet. Removing the app erases it.",
+    erase: "Erase everything",
+    eraseTitle: "Erase everything?",
+    eraseText:
+      "Every expense, deadline and bill in this app is erased straight away. This can’t be undone.",
+    erased: "Everything was erased",
   },
   settings: {
     title: "Settings",

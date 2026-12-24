@@ -8,7 +8,7 @@ export async function ExampleTimeline({ small }: { small?: boolean }) {
   const { m } = await getI18n();
   const today = todayIn(DEFAULT_TIMEZONE);
   const stop = (days: number, type: Stop["type"], title: string): Stop => ({
-    key: title + type,
+    key: `${title}-${type}-${days}`,
     date: addDays(today, days),
     type,
     title,

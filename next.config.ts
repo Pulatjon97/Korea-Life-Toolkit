@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { devAddresses } from "./src/lib/dev-network";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -13,6 +14,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets a phone or tablet on the same network use `next dev`.
+  allowedDevOrigins: devAddresses(),
   // Keeps `next dev` from writing AGENTS.md into the repository.
   agentRules: false,
   experimental: { agentUpgrade: false },

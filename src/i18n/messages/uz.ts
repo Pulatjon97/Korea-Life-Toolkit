@@ -108,9 +108,9 @@ export const uz: Messages = {
     after: " yozilgan.",
   },
   dashboard: {
-    morning: (name) => `Xayrli tong, ${name}`,
-    afternoon: (name) => `Xayrli kun, ${name}`,
-    evening: (name) => `Xayrli kech, ${name}`,
+    morning: (name) => (name ? `Xayrli tong, ${name}` : "Xayrli tong"),
+    afternoon: (name) => (name ? `Xayrli kun, ${name}` : "Xayrli kun"),
+    evening: (name) => (name ? `Xayrli kech, ${name}` : "Xayrli kech"),
     emptyTitle: "Hozircha hech narsa yoʻq",
     emptyText:
       "Oxirgi avtobus yoki metro safaringizni, tayyorlanayotgan imtihoningizni yoki har oy keladigan toʻlovni qoʻshing. Saqlashingiz bilan shu yerda koʻrinadi.",
@@ -324,6 +324,14 @@ export const uz: Messages = {
     delete: (name) => `Oʻchirish: ${name}`,
     remindFrom: "Eslatish boshlanadigan kun",
     reminderFrom: (date) => `Eslatma boshlanadi: ${date}`,
+  },
+  device: {
+    text: "Kiritgan hamma narsangiz shu qurilmada saqlanadi va internetsiz ishlaydi. Ilovani oʻchirsangiz, ular ham oʻchib ketadi.",
+    erase: "Hammasini oʻchirish",
+    eraseTitle: "Hammasi oʻchirilsinmi?",
+    eraseText:
+      "Ilovadagi barcha xarajat, sana va toʻlovlar darhol oʻchiriladi. Buni qaytarib boʻlmaydi.",
+    erased: "Hammasi oʻchirildi",
   },
   settings: {
     title: "Sozlamalar",

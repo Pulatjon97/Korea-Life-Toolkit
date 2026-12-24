@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import { localeOf } from "@/i18n/config";
 import { errorText, messages } from "@/i18n/messages";
+import { siteOrigins } from "@/lib/dev-network";
 import { auth, type SessionUser } from "@/server/auth";
 import { HttpError } from "./errors";
 import { parse } from "./parse";
@@ -69,8 +70,7 @@ function checkOrigin(request: Request) {
   if (request.method === "GET" || request.method === "HEAD") return;
   const origin = request.headers.get("origin");
   if (!origin) return;
-  const allowed = new URL(process.env.BETTER_AUTH_URL ?? request.url).origin;
-  if (origin !== allowed) {
+  if (!siteOrigins(process.env.BETTER_AUTH_URL ?? request.url).includes(origin)) {
     throw new HttpError(403, "BAD_ORIGIN", "otherSite");
   }
 }

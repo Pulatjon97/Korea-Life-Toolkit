@@ -43,6 +43,7 @@ next-env.d.ts
 # project
 /src/generated/
 /.data/
+/android/build/
 /playwright-report/
 /test-results/
 !.env.example
